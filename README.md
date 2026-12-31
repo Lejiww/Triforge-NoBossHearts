@@ -17,7 +17,7 @@ It asks for nothing on the Internet, and adds nothing to your saves.
 
 ## Get it
 
-In Triforge's launcher, on the **Browse** page. It needs Triforge 1.13.0 or newer. There is nothing to set up: no boss leaves a heart at first.
+In Triforge's launcher, on the **Browse** page. It needs Triforge 1.13.2 or newer. There is nothing to set up: no boss leaves a heart at first.
 
 ## Choose the bosses
 

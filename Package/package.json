@@ -1,0 +1,9 @@
+{
+  "license": "MIT",
+  "tags": [
+    "challenge",
+    "difficulty",
+    "hearts"
+  ],
+  "changes": "First version. The bosses leave an empty heart: ten hearts at most, in place of twenty. A page chooses which bosses still give theirs, one by one or all at once. An idea from mattcat83."
+}

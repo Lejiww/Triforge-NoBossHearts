@@ -12,19 +12,20 @@ internal sealed class SupplyRules
     private const byte Heart = (byte)SpriteId.Heart, Rupee = (byte)SpriteId.GreenRupee;
 
     private readonly Trial _trial;
-    private readonly Func<byte, byte> _prizes, _hidden;
-    private readonly Func<ShopPlace, ShopWare> _wares;
-    private Func<byte, byte> _othersPrizes, _othersHidden;   // another mod's (a randomizer's), asked first
-    private Func<ShopPlace, ShopWare> _othersWares;
+    private readonly Shared<byte, byte> _prizes, _hidden;   // another mod's (a randomizer's) are asked first
+    private readonly Shared<ShopPlace, ShopWare> _wares;
     private bool _set;
     private readonly BottleContent[] _bottles = new BottleContent[4];
 
     public SupplyRules(Trial trial)
     {
         _trial = trial;
-        _prizes = p => Instead(_othersPrizes?.Invoke(p) ?? p);
-        _hidden = p => Instead(_othersHidden?.Invoke(p) ?? p);
-        _wares = at => _othersWares?.Invoke(at) ?? (Rules.EmptyShops && at.Ware != ShopWareKind.WitchRedPotion ? ShopWare.Nothing : null);
+        var items = Game.Items.Functions;
+        _prizes = new(() => items.Prizes, mine => items.Prizes = mine, (p, others) => Instead(others?.Invoke(p) ?? p), Rupee);
+        _hidden = new(() => items.HiddenPrizes, mine => items.HiddenPrizes = mine, (p, others) => Instead(others?.Invoke(p) ?? p), Rupee);
+        _wares = new(() => Game.Shops.Wares, mine => Game.Shops.Wares = mine,
+            (at, others) => others?.Invoke(at) ?? (Rules.EmptyShops && at.Ware != ShopWareKind.WitchRedPotion ? ShopWare.Nothing : null),
+            new(RoomId.LinksHouse, AreaId.LinksHouse, 0, ShopWareKind.RedPotion));
         Game.Events.Player.RupeesChanged.Subscribe(e =>
         {
             if (!_trial.Counts)
@@ -64,9 +65,9 @@ internal sealed class SupplyRules
         else if (_set)
         {
             _set = false;
-            if (now.Prizes == _prizes) now.Prizes = _othersPrizes;
-            if (now.HiddenPrizes == _hidden) now.HiddenPrizes = _othersHidden;
-            if (Game.Shops.Wares == _wares) Game.Shops.Wares = _othersWares;
+            _prizes.Leave();
+            _hidden.Leave();
+            _wares.Leave();
             now.BombCapacity = now.ArrowCapacity = null;
             (now.PotionHealth, now.PotionMagic) = (0xa0, 0x80);
         }
@@ -76,9 +77,9 @@ internal sealed class SupplyRules
     private void Keep()
     {
         var (rules, now) = (Rules, Game.Items.Functions);
-        if (now.Prizes != _prizes) (_othersPrizes, now.Prizes) = (now.Prizes, _prizes);
-        if (now.HiddenPrizes != _hidden) (_othersHidden, now.HiddenPrizes) = (now.HiddenPrizes, _hidden);
-        if (Game.Shops.Wares != _wares) (_othersWares, Game.Shops.Wares) = (Game.Shops.Wares, _wares);
+        _prizes.Take();
+        _hidden.Take();
+        _wares.Take();
         if (rules.FewBombs)
         {
             now.BombCapacity = Bombs;

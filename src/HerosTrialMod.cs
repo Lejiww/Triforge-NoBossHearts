@@ -14,7 +14,7 @@ public sealed class HerosTrialMod : Mod
 {
     public override string Id => "HerosTrial";
     public override string Name => "Hero's Trial";
-    public override Version Version => new(2, 0, 0);
+    public override Version Version => new(2, 0, 1);
     public override string Author => "Triforge";
     public override string Website => "https://github.com/Lejiww/Triforge-HerosTrial";
     public override string Description =>

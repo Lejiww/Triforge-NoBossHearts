@@ -1,4 +1,4 @@
-![Hero's Trial](Package/banner.png)
+<img src="Package/icon.png" alt="Hero's Trial" width="128">
 
 # Hero's Trial
 

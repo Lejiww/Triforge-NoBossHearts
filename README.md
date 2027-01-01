@@ -1,73 +1,78 @@
-![No boss hearts](Package/banner.png)
+![Hero's Trial](Package/banner.png)
 
-# No boss hearts
+# Hero's Trial
 
 **A fan-made mod for [Triforge](https://github.com/Lejiww/Triforge), with no link to Nintendo. Nothing of the game is in it: no ROM, no
 music, no map, no sprite.**
 
-A challenge: the bosses give no heart any more. You finish the game with **ten hearts at most**, in place of twenty.
+Challenges for the original game. You choose them as a new game begins, they are **sealed**, and they hold until the end. At the end, won or lost, the
+mod shows the figures of your whole adventure.
 
-- **An empty heart** lies where the heart container would. Take it: the dungeon ends as always, and your hearts stay as they are.
-- **Boss by boss**: a page chooses which ones still leave a heart, one by one or all at once.
-- **The rest of the game is untouched**: the Sanctuary's heart container and the pieces of heart are where they always were.
-- **It works in a game already started**: the hearts you have stay.
-- **With your other mods**: what a Randomizer seed puts in the boss's place stays there.
+- **24 trials ready made**: Hardcore, One hit, Blunt sword, Against the clock, The cursed road, Endless night...
+- **Your own mix**: 26 challenges about life, healing, fights, supplies and time. They all add up, and each raises the trial's level.
+- **At random**: say how hard, and let the mod choose.
+- **Quests**: a few goals drawn at random, among 91. Find the boots, open ten chests, climb Death Mountain... as fast as you can.
+- **Bingo**: a card of 25 goals. One line wins, or the whole card.
+- **The quest of the day**: the same for everybody.
+- **A quest without end**: one goal after the other, each gives you more time.
+- **Several players**: the lives are everybody's. Who is out watches the others, and can show them the way.
 
-It asks for nothing on the Internet, and adds nothing to your saves.
+A trial starts right away: Zelda is already safe at the Sanctuary, and your uncle's sword and shield wait in a second chest in Link's house. Nothing
+else is moved: only the rules change, and the story can always be finished. The mod asks for nothing on the Internet.
 
 ## Get it
 
-In Triforge's launcher, on the **Browse** page. It needs Triforge 1.13.2 or newer. There is nothing to set up: no boss leaves a heart at first.
+In Triforge's launcher, on the **Browse** page. It needs Triforge 1.14.0 or newer. Then begin a **new game**: the page of the trials opens by itself.
 
-## Choose the bosses
+![The choice of the challenges](Pictures/choice.png)
 
-**Options > Mods > No boss hearts > Which bosses leave a heart**
+## First steps
 
-| Line | What it does |
-|---|---|
-| **No boss leaves a heart** | All of them off at once |
-| **Every boss leaves a heart** | All of them on at once, as in the original game |
-| **Armos Knights**, **Lanmolas**, **Moldorm**... | On: this boss leaves its heart. Off: an empty one |
+1. The page explains each line, and each choice of a list, on its right. Choose a **Trial** in the list, or draw one at random, or open the five pages of **Your own mix**.
+2. **Begin the game**. From there, nothing can be changed. Link is at home, by day: open both chests before you leave.
+3. Your lives, clocks and goals are on the screen; the quest is in the item menu, with **L** and **R**.
+4. **Options > Mods > Hero's Trial** shows your figures so far, and your past trials.
 
-The page says how many hearts you can have in the whole game with your choices.
+A trial is over when it is won or lost, and its **game file is closed** then: started again, it shows its figures. Your other files are never touched.
 
 ## The guide
 
-Everything is explained in the **[wiki](https://github.com/Lejiww/Triforge-NoBossHearts/wiki)**:
+Everything is explained in the **[wiki](https://github.com/Lejiww/Triforge-HerosTrial/wiki)**:
 
 | Page | What you find there |
 |---|---|
-| [The challenge](https://github.com/Lejiww/Triforge-NoBossHearts/wiki/The-Challenge) | What changes, what does not, and the count of the hearts |
-| [Settings](https://github.com/Lejiww/Triforge-NoBossHearts/wiki/Settings) | Each boss and its dungeon, and playing together |
-| [Questions and problems](https://github.com/Lejiww/Triforge-NoBossHearts/wiki/Questions-and-Problems) | Short answers |
+| [Your first trial](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Your-First-Trial) | The page of the choice, line by line |
+| [The trials ready made](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Ready-Made-Trials) | The 24 of them |
+| [Life and healing](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Life-and-Healing), [Fights](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Fights), [Supplies](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Supplies), [Time and curses](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Time-and-Curses) | Every challenge, and what it does exactly |
+| [Quests](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Quests), [Bingo](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Bingo), [All the goals](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Goals) | How they are drawn and won, and the 91 goals |
+| [Level and score](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Level-and-Score), [The figures](https://github.com/Lejiww/Triforge-HerosTrial/wiki/The-Figures) | What a trial is worth, and its last page |
+| [A trial lost](https://github.com/Lejiww/Triforge-HerosTrial/wiki/A-Trial-Lost), [Fair play](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Fair-Play) | The locked file, the seal, the print of the mods |
+| [Playing together](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Playing-Together) | Shared lives, and watching the others |
+| [With other mods](https://github.com/Lejiww/Triforge-HerosTrial/wiki/With-Other-Mods) | Randomizer, Living World and the others |
+| [Questions and problems](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Questions-and-Problems) | Short answers |
 
 ## Build it
 
 You need the .NET SDK 9 or newer and Triforge on your computer (Windows, Linux or macOS):
 
 ```
-git clone https://github.com/Lejiww/Triforge-NoBossHearts
-cd Triforge-NoBossHearts
+git clone https://github.com/Lejiww/Triforge-HerosTrial
+cd Triforge-HerosTrial
 dotnet build
 ```
 
 The first build asks where your Triforge is, and makes its own copy of it in `.triforge`. Then `dotnet run` plays the game with the mod, and
-`dotnet publish -p:PublishProfile=Triforge` makes the mod's `.tfmod` file. [Building from source](https://github.com/Lejiww/Triforge-NoBossHearts/wiki/Building-from-Source)
-says the rest.
-
-| File | What it does |
-|---|---|
-| `src/NoBossHeartsMod.cs` | the whole mod: the empty heart, the page of the bosses |
-| `Content/empty-heart.png` | the empty heart, drawn for this mod |
+`dotnet publish -p:PublishProfile=Triforge` makes the mod's `.tfmod` file. [Building from source](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Building-from-Source)
+says the rest, and what each file of the code does.
 
 ## Thanks
 
-To **mattcat83**, whose idea it is.
+To **mattcat83**, whose idea started it all: bosses that leave no heart. The mod was called No boss hearts then.
 
 ## Questions, bugs, ideas
 
-[Questions and problems](https://github.com/Lejiww/Triforge-NoBossHearts/wiki/Questions-and-Problems) first, then the
-[Discord server](https://discord.gg/kHYyqwqM4s) or the [issues](https://github.com/Lejiww/Triforge-NoBossHearts/issues) of this repository.
+[Questions and problems](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Questions-and-Problems) first, then the
+[Discord server](https://discord.gg/kHYyqwqM4s) or the [issues](https://github.com/Lejiww/Triforge-HerosTrial/issues) of this repository.
 
 ## License
 

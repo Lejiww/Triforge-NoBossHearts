@@ -1,6 +1,6 @@
 <Project>
   <!--
-    How a Triforge mod is built and played (no need to change it; NoBossHearts.csproj has the mod's settings):
+    How a Triforge mod is built and played (no need to change it; HerosTrial.csproj has the mod's settings):
     - the game: the mod's own copy in .triforge\Game, made from the Triforge installed on this computer by
       Triforge.Setup.ps1, or Triforge.Setup.sh on Linux and macOS (Visual Studio asks where it is when it opens the
       project; a build asks if it still does not know, or takes -p:TriforgeGame=FOLDER; the copy is made again when the installed game is newer;

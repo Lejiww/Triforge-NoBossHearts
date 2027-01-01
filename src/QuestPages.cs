@@ -63,10 +63,11 @@ internal static class QuestDrawing
             p.Fill(new(r.X, r.Y, (int)(r.Width * Math.Min(1f, (float)at.Now / goal.Target)), r.Height), UiTheme.Gold * 0.45f);
     }
 
-    private static void Card(UiPainter p, Rectangle area, Quest quest)
+    /// <summary>The card, each goal in its cell; small: over the game, with no foot that says where each one stands.</summary>
+    public static void Card(UiPainter p, Rectangle area, Quest quest, bool small = false)
     {
-        float S = p.S, gap = 5 * S, w = (area.Width - gap * (Quest.Side - 1)) / Quest.Side, h = (area.Height - gap * (Quest.Side - 1)) / Quest.Side;
-        float line = p.LineHeight(UiTextSize.Small), foot = line + 4 * S, side = line * 0.72f;
+        float S = p.S, gap = (small ? 2 : 5) * S, w = (area.Width - gap * (Quest.Side - 1)) / Quest.Side, h = (area.Height - gap * (Quest.Side - 1)) / Quest.Side;
+        float line = p.LineHeight(UiTextSize.Small), foot = small ? 0 : line + 4 * S, side = line * 0.72f;
         var inLine = quest.Made.SelectMany(l => l).ToHashSet();
         for (int i = 0; i < quest.Goals.Count; i++)
         {
@@ -77,17 +78,31 @@ internal static class QuestDrawing
             p.Panel(cell);
             if (done)
                 p.Fill(cell, color * 0.38f);
-            float room = h - foot - 6 * S;
+            else if (small && at.Goal is { Target: > 1 } goal && at.Now > 0)   // (how far it is)
+                p.Fill(new(cell.X, cell.Y, (int)(cell.Width * Math.Min(1f, (float)at.Now / goal.Target)), cell.Height), UiTheme.Gold * 0.3f);
+            float room = h - foot - (small ? 2 : 6) * S;
             // (a name too long for its cell: in two or three words, never cut)
             int most = Math.Max(1, (int)(room / line));
+            string brief = at.Goal?.Brief ?? "";
+            if (small && !done && at.Progress.Length > 0 && !brief.Any(char.IsDigit))
+                brief += " " + at.Progress;   // ("Seconds swum 12/60")
             var lines = p.Wrap(at.Goal?.Name ?? "", w - 12 * S, UiTextSize.Small);
-            if (lines.Count > most)
-                lines = p.Wrap(at.Goal?.Brief ?? "", w - 8 * S, UiTextSize.Small, most);
-            float y = cell.Y + 3 * S + (room - lines.Count * line) / 2;
+            if (lines.Count > most || small)
+            {
+                lines = p.Wrap(brief, w - (small ? 4 : 8) * S, UiTextSize.Small);
+                if (lines.Count > most)   // (without its numbers, then cut)
+                    lines = p.Wrap(at.Goal?.Brief ?? "", w - (small ? 4 : 8) * S, UiTextSize.Small, most);
+            }
+            float y = cell.Y + (small ? 1 : 3) * S + (room - lines.Count * line) / 2;
             foreach (var text in lines)
             {
                 p.TextCentered(text, cell.X + w / 2, y, UiTheme.Text, UiTextSize.Small);
                 y += line;
+            }
+            if (small)
+            {
+                if (done) p.Frame(cell, color, Math.Max(1, (int)(2 * S)));
+                continue;
             }
             // (its foot says where it stands: to do, so many of them, or done and when)
             var state = new Rectangle(cell.X + (int)(2 * S), (int)(cell.Bottom - foot - 2 * S), cell.Width - (int)(4 * S), (int)foot);

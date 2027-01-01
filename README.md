@@ -22,7 +22,7 @@ else is moved: only the rules change, and the story can always be finished. The 
 
 ## Get it
 
-In Triforge's launcher, on the **Browse** page. It needs Triforge 1.14.0 or newer. Then begin a **new game**: the page of the trials opens by itself.
+In Triforge's launcher, on the **Browse** page. It needs Triforge 1.15.0 or newer. Then begin a **new game**: the page of the trials opens by itself.
 
 ![The choice of the challenges](Pictures/choice.png)
 
@@ -30,7 +30,7 @@ In Triforge's launcher, on the **Browse** page. It needs Triforge 1.14.0 or newe
 
 1. The page explains each line, and each choice of a list, on its right. Choose a **Trial** in the list, or draw one at random, or open the five pages of **Your own mix**.
 2. **Begin the game**. From there, nothing can be changed. Link is at home, by day: open both chests before you leave.
-3. Your lives, clocks and goals are on the screen; the quest is in the item menu, with **L** and **R**.
+3. Your lives, clocks and goals are on the screen; the quest is in the item menu, with **L** and **R**. A bingo card can stay in a corner of the screen, small or large.
 4. **Options > Mods > Hero's Trial** shows your figures so far, and your past trials.
 
 A trial is over when it is won or lost, and its **game file is closed** then: started again, it shows its figures. Your other files are never touched.

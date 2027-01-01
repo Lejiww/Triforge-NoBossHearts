@@ -262,6 +262,7 @@ internal static class TrialPage
         }
         return menu.Header("On the screen")
             .Toggle("Show the trial", () => settings.Get(TrialHud.Setting, true), on => settings.Set(TrialHud.Setting, on),
-                "Shows your lives, your clocks, your goals and the curse of the moment while you play. To put it somewhere else, open Options and choose Move the HUD.");
+                "Shows your lives, your clocks, your goals and the curse of the moment while you play. To put it somewhere else, open Options and choose Move the HUD.")
+            .Submenu("Bingo card", () => BingoCard.Page(settings), "The card of 25 goals, small or large, in a corner of the screen while you play. Not shown until you ask for it.");
     }
 }

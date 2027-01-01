@@ -14,7 +14,7 @@ public sealed class HerosTrialMod : Mod
 {
     public override string Id => "HerosTrial";
     public override string Name => "Hero's Trial";
-    public override Version Version => new(2, 0, 1);
+    public override Version Version => new(2, 1, 0);
     public override string Author => "Triforge";
     public override string Website => "https://github.com/Lejiww/Triforge-HerosTrial";
     public override string Description =>
@@ -50,6 +50,7 @@ public sealed class HerosTrialMod : Mod
         var team = new Team(_trial);
         Game.Items.Inventory.AddPage(new QuestPage(_trial));
         _ = new TrialHud(_trial, clock, ctx.Settings);
+        _ = new BingoCard(_trial, ctx);
         foreach (var (id, name, about) in s_achievements)
             ctx.Achievements.Add(id, name, about);
 

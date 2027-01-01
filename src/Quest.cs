@@ -31,6 +31,8 @@ public sealed class Quest
     public QuestKind Kind { get; set; }
     /// <summary>The day it is the quest of ("2027-01-01"); null: drawn at random.</summary>
     public string Day { get; set; }
+    /// <summary>The number it was drawn with, which its code gives to friends; -1: drawn before there were codes.</summary>
+    public int Number { get; set; } = -1;
     public int Lines { get; set; }
     public List<GoalRecord> Goals { get; set; } = new();
     /// <summary>The quest without end: the frames left.</summary>
@@ -60,21 +62,22 @@ public sealed class Quest
     };
 
     // ---- the draw ---------------------------------------------------------------------------------------------------
-    /// <summary>The quest of these challenges. The one of the day is the same for everybody who chose the same, until midnight (UTC).</summary>
-    internal static Quest Draw(Challenges c, Run run)
+    /// <summary>The quest of these challenges, drawn with a number: the same for everybody who has the same of both. The one of the day is drawn with the day's.</summary>
+    internal static Quest Draw(Challenges c, int number, Run run)
     {
         if (c.Quest == QuestKind.None)
             return null;
-        string day = c.OfTheDay ? Test.Day ?? DateTime.UtcNow.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) : null;
-        var lot = new Lot(day == null ? (ulong)Random.Shared.NextInt64() : Lot.Of($"{day} {c.Quest} {c.Goals} {c.Lines} {c.QuestLength} {c.Among}"));
-        var quest = new Quest { Kind = c.Quest, Day = day, Lines = c.Lines };
-        // (shuffled before what does not go with the challenges is left out: the quest of the day stays nearly the same for all)
-        var all = lot.Shuffle(HerosTrial.Goals.All).Where(g => g.Gone?.Invoke(c) != true && g.Now(run) < g.Target).ToList();
+        string day = c.OfTheDay ? Codes.DayOf(number) : null;
+        var lot = new Lot(Lot.Of($"{day ?? number.ToString(System.Globalization.CultureInfo.InvariantCulture)} {c.Quest} {c.Goals} {c.Lines} {c.QuestLength} {c.Among}"));
+        var quest = new Quest { Kind = c.Quest, Day = day, Number = number, Lines = c.Lines };
+        var all = lot.Shuffle(HerosTrial.Goals.All).Where(g => g.Gone?.Invoke(c) != true).ToList();
+        // (what is done already as the game begins - another mod gave it - is only left out at the end: the others stay the same for all)
+        bool ToDo(Goal g) => g.Now(run) < g.Target;
         var drawn = Test.Goals is { } asked ? asked.Select(HerosTrial.Goals.Find).ToList() : c.Quest switch
         {
-            QuestKind.Goals => Some(all, c),
-            QuestKind.Bingo => Card(all, c, lot),
-            _ => Road(all, lot),
+            QuestKind.Goals => Some(all.Where(ToDo).ToList(), c),
+            QuestKind.Bingo => Card(all, c, lot, ToDo),
+            _ => Road(all, lot).Where(ToDo).ToList(),
         };
         quest.Goals = drawn.Select(g => new GoalRecord { Id = g.Id }).ToList();
         if (c.Quest == QuestKind.Endless)
@@ -97,10 +100,13 @@ public sealed class Quest
         return some.OrderBy(g => g.Minutes).ToList();
     }
 
-    private static List<Goal> Card(List<Goal> all, Challenges c, Lot lot)
+    private static List<Goal> Card(List<Goal> all, Challenges c, Lot lot, Func<Goal, bool> toDo)
     {
         int longest = c.QuestLength == 0 ? 3 : c.QuestLength;
-        return lot.Shuffle(all.OrderBy(g => g.Length <= longest ? 0 : g.Minutes).Take(Side * Side));
+        var nearest = all.OrderBy(g => g.Length <= longest ? 0 : g.Minutes).ToList();
+        var card = lot.Shuffle(nearest.Take(Side * Side));
+        var others = new Queue<Goal>(nearest.Skip(Side * Side).Where(toDo));
+        return card.Select(g => toDo(g) || others.Count == 0 ? g : others.Dequeue()).ToList();
     }
 
     // From the nearest to the farthest, with some chance in it.

@@ -124,10 +124,10 @@ internal sealed class Trial
         Save();
     }
 
-    private Run NewRun(Challenges chosen)
+    private Run NewRun(Challenges chosen, int draw)
     {
         var run = new Run { Challenges = chosen, Hero = Hero(), File = _ctx.FileData.File, With = PlayedWith.Now() };
-        run.Quest = Quest.Draw(chosen, run);
+        run.Quest = Quest.Draw(chosen, draw, run);
         return run;
     }
 
@@ -137,7 +137,7 @@ internal sealed class Trial
     {
         if (Test.Asked is { } asked)
         {
-            Begin(asked);
+            Begin(asked, asked.OfTheDay ? Codes.Today : Test.Draw);
             return;
         }
         Wait(_ctx.FileData.File, true);   // (left without an answer, or the program closed: asked again the next time)
@@ -148,18 +148,18 @@ internal sealed class Trial
         }).Menu());
     }
 
-    private void Begin(Challenges chosen)
+    private void Begin(Challenges chosen, int draw)
     {
         _choosing = false;
         Wait(_ctx.FileData.File, false);
         bool safe = chosen.Any && StartRules.Fits(_others?.Invoke(_ctx.FileData.File));
         if (safe)
             StartRules.TellStory();   // (before the quest is drawn: what is done already is not asked for)
-        _run = chosen.Any ? NewRun(chosen) : null;
+        _run = chosen.Any ? NewRun(chosen, draw) : null;
         if (_run != null)
             (_run.CurseIn, _run.Frames, _run.ZeldaSafe) = (chosen.Curses * 3600, Test.Clock, safe);
         if (_run != null)
-            _ctx.Log($"file {_ctx.FileData.File}: {chosen.Mode}, level {chosen.Level}: {string.Join(", ", chosen.On().Select(c => c.Name))}" + (_run.Quest is { } q ? $", {q.Day}: {string.Join(", ", q.Goals.Select(g => g.Id))}" : ""));
+            _ctx.Log($"file {_ctx.FileData.File}: {chosen.Mode}, level {chosen.Level}, code {_run.Code}: {string.Join(", ", chosen.On().Select(c => c.Name))}" + (_run.Quest is { } q ? $", {q.Day ?? "drawn"}: {string.Join(", ", q.Goals.Select(g => g.Id))}" : ""));
         Save();
         Changed?.Invoke();
         if (safe)

@@ -17,6 +17,8 @@ internal static class Test
     {
         get
         {
+            if (Code is { } code)
+                return Codes.Read(code, out var coded, out _) ? coded : null;
             if (Game.Launch.Get("HT_TRIAL") is not { Length: > 0 } asked)
                 return null;
             if (Challenges.Modes.FirstOrDefault(m => m.Name.Replace(" ", "") == asked.Replace(" ", "")).Set is { } mode)
@@ -34,6 +36,10 @@ internal static class Test
     /// <summary>--HT_DAY=2027-01-01: the day whose quest is drawn; --HT_GOALS=bow,zelda: those goals, in place of the draw.</summary>
     public static string Day => Game.Launch.Get("HT_DAY");
     public static string[] Goals => Game.Launch.Get("HT_GOALS")?.Split(',');
+
+    /// <summary>--HT_CODE=XXXX-XXXX: the trial of that code; --HT_DRAW=7: what a quest is drawn with.</summary>
+    public static string Code => Game.Launch.Get("HT_CODE");
+    public static int Draw => Code is { } code && Codes.Read(code, out _, out int draw) ? draw : Game.Launch.Get("HT_DRAW", Codes.Chance());
 
     public static int Clock => Game.Launch.Get("HT_CLOCK", 0);
 

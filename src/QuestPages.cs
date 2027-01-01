@@ -22,7 +22,16 @@ internal static class QuestDrawing
             QuestKind.Endless => "Each goal reached gives more time. How many before the clock runs out?",
             _ => quest.Goals.Count == 1 ? "As fast as you can" : "In any order, as fast as you can",
         };
-        return quest.Day == null ? what : what + " (the same goals for everybody today)";
+        return quest.Day == null ? what : what + (quest.Day == Codes.DayOf(Codes.Today) ? " (the same goals for everybody today)" : " (everybody had the same goals that day)");
+    }
+
+    /// <summary>The trial's code, in the corner of a page.</summary>
+    public static void Code(UiPainter p, Run run, float right, float y)
+    {
+        if (run.Code is not { } code)
+            return;
+        p.TextRight("The code for your friends", right, y, UiTheme.Dim, UiTextSize.Small);
+        p.TextRight(code, right, y + p.LineHeight(UiTextSize.Small), UiTheme.GoldLight, UiTextSize.Small);
     }
 
     public static void Draw(UiPainter p, Rectangle area, Run run)
@@ -181,6 +190,7 @@ internal sealed class QuestScreen : ModHdScreen
         p.Background();
         float S = p.S, y = 22 * S, W = Math.Min(p.Width - 80 * S, 1100 * S), x = (p.Width - W) / 2;
         p.TextCentered(QuestDrawing.Title(_run.Quest), p.Width / 2f, y, UiTheme.Gold, UiTextSize.Title);
+        QuestDrawing.Code(p, _run, x + W, y);
         y += p.LineHeight(UiTextSize.Title) + 2 * S;
         p.TextCentered(p.Ellipsis(QuestDrawing.About(_run.Quest), W, UiTextSize.Normal), p.Width / 2f, y, UiTheme.Text);
         y += p.LineHeight(UiTextSize.Normal) + 2 * S;

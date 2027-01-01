@@ -92,6 +92,9 @@ public sealed class Run
     public bool PlayedWithout { get; set; }
     public bool Copied { get; set; }
 
+    /// <summary>What a friend enters to play the same trial, its quest the same; null: it was begun before there were codes.</summary>
+    internal string Code => _code ??= Quest is { Number: < 0 } ? null : Codes.Of(Challenges, Quest?.Number ?? 0);
+    private string _code;
     internal int LivesLeft => Challenges.Lives - Deaths;
     internal int DungeonsDone => Dungeons.Count(d => d.Done);
     internal bool Clean => StatesLoaded + Rewinds == 0 && !Altered && !PlayedWithout && !Copied;

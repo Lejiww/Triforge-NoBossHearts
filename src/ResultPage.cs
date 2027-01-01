@@ -62,6 +62,7 @@ internal sealed class ResultPage : ModHdScreen
         float y = 22 * S;
         string title = run.Quest is not { } quest ? null : quest.Kind == QuestKind.Endless && lost ? quest.Reached == 0 ? "No goal reached" : quest.Reached == 1 ? "One goal reached" : $"{quest.Reached} goals reached" : won ? quest.Kind == QuestKind.Bingo ? "Bingo!" : "Quest done" : null;
         p.TextCentered(title ?? (won ? "Trial won" : lost ? "Trial lost" : "Trial in progress"), p.Width / 2f, y, lost && title == null ? UiTheme.Bad : UiTheme.Gold, UiTextSize.Title);
+        QuestDrawing.Code(p, run, M + W, y);
         y += p.LineHeight(UiTextSize.Title) + 2 * S;
         string how = lost ? $"Lost to {run.Cause}, {run.Place}" : won ? "Ganon is beaten, and every challenge was held to the end" : "The challenges hold until the end of the game";
         if (run.Quest != null && !lost)

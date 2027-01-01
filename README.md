@@ -14,6 +14,7 @@ mod shows the figures of your whole adventure.
 - **Quests**: a few goals drawn at random, among 91. Find the boots, open ten chests, climb Death Mountain... as fast as you can.
 - **Bingo**: a card of 25 goals. One line wins, or the whole card.
 - **The quest of the day**: the same for everybody.
+- **A code for your friends**: whoever enters it gets the same challenges and the same goals, any day.
 - **A quest without end**: one goal after the other, each gives you more time.
 - **Several players**: the lives are everybody's. Who is out watches the others, and can show them the way.
 

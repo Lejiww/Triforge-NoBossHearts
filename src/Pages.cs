@@ -8,14 +8,20 @@ internal sealed class ChoicePage
     private const string Last = "Chosen";
 
     private readonly ModSettings _settings;
-    private readonly Action<Challenges> _begin;
+    private readonly Action<Challenges, int> _begin;
     private readonly Action _left;
     private Challenges _now;
     private bool _begun;
     private readonly bool _zeldaSafe;   // a trial begins after the rescue in this game file
     private int _level = 10;
+    private int _chance = Codes.Chance();   // what the quest will be drawn with
+    private int? _day;                      // a quest of the day: the day of a friend's code, not today
+    private string _entered;                // that code
 
-    public ChoicePage(ModSettings settings, bool zeldaSafe, Action<Challenges> begin, Action left)
+    private int DrawnWith => _now.Quest == QuestKind.None ? 0 : _now.OfTheDay ? _day ?? Codes.Today : _chance;
+    private string Code => Codes.Of(_now, DrawnWith);
+
+    public ChoicePage(ModSettings settings, bool zeldaSafe, Action<Challenges, int> begin, Action left)
     {
         (_settings, _zeldaSafe, _begin, _left) = (settings, zeldaSafe, begin, left);
         _now = settings.Get<Challenges>(Last)?.Copy() ?? new Challenges();
@@ -32,6 +38,12 @@ internal sealed class ChoicePage
                 "The adventure starts with what you have chosen. Have a last look first: once it has begun nothing can be changed, neither to make it easier nor to make it harder.\n\n"
                 + (_zeldaSafe ? "With a trial you play at once: Zelda is already safe, and your uncle's sword is in the second chest of your house. Without one, the story begins on its stormy night, as always.\n\n" : "")
                 + "When it is over, won or lost, you will see everything that was counted on the way: your time, your falls, the enemies and bosses you beat, and your score.")
+            .Header("The same trial for your friends")
+            .Screen("Enter a code", () => Game.Ui.Screens.Open(new CodeScreen(FromCode)),
+                "A friend gave you the code of their trial? Write it or paste it here: every line of these pages is set as theirs, and if there is a quest or a bingo card, your goals are the very same ones.\n\nYou both need the same version of Hero's Trial. With the Randomizer, share its seed too.")
+            .Text(Told)
+            .Button("Copy the code", () => Game.Ui.ClipboardText = Code,
+                "The code goes to the clipboard, ready to be pasted in a message. It holds every challenge you have chosen and, for a quest or a bingo card, the draw itself. It works any day, for as many friends as you like.\n\nYou find it again once the game has begun: with your goals, in the mod's options, and with your figures at the end.", () => _now.Any)
             .Header("At random")
             .Choice("How hard", new[]
                 {
@@ -56,10 +68,23 @@ internal sealed class ChoicePage
                 return;
             }
             _settings.Set(Last, _now.Tidy());
-            _begin(_now.Copy());
+            _begin(_now.Copy(), DrawnWith);
         };
         return menu;
     }
+
+    // ---- a code, given or received ---------------------------------------------------------------------------------
+    private void FromCode(Challenges trial, int draw)
+    {
+        _now = trial;
+        if (trial.OfTheDay) _day = draw;
+        else _chance = draw;
+        _entered = Code;
+    }
+
+    private string Told() => Code is not { } code ? "Choose a trial, and its code is shown here."
+        : code == _entered ? $"{code}: your friend's trial, as it is. Begin the game!"
+        : $"{code} is the code of this trial. {(_now.Quest == QuestKind.None ? "Whoever enters it plays with the same challenges." : "Whoever enters it gets the same challenges and the same goals.")}";
 
     // ---- line by line -----------------------------------------------------------------------------------------------
     private static string Said(Challenges of) => $"Level {of.Level}: {string.Join(", ", of.On().Select(c => char.ToLowerInvariant(c.Name[0]) + c.Name[1..]))}.";
@@ -96,8 +121,8 @@ internal sealed class ChoicePage
             }, () => _now.QuestLength, v => _now.QuestLength = v, "How far into the adventure your goals may take you.", () => _now.Quest is QuestKind.Goals or QuestKind.Bingo)
         .Choice("Time for it", new[] { (0, "No limit"), (30, "30 minutes"), (45, "45 minutes"), (60, "1 hour"), (90, "1 hour and a half"), (120, "2 hours"), (180, "3 hours") }, () => _now.QuestLimit, v => _now.QuestLimit = v,
             "How long you have for the whole quest. When the time is up the trial is lost, even with one goal to go. The pause menu stops the clock, the item menu and the map do not.", () => _now.Quest is QuestKind.Goals or QuestKind.Bingo)
-        .Toggle("Quest of the day", () => _now.OfTheDay, on => _now.OfTheDay = on,
-            "Your goals come from today's date instead of chance, so anyone who makes the same choices today gets the very same ones. Play it with friends and compare your times! New goals every day, at midnight universal time.", () => _now.Quest != QuestKind.None);
+        .Toggle("Quest of the day", () => _now.OfTheDay, on => (_now.OfTheDay, _day) = (on, null),
+            "Your goals come from today's date instead of chance, so anyone who makes the same choices today gets the very same ones. Play it with friends and compare your times! New goals every day, at midnight universal time. Its code lets a friend play it another day.", () => _now.Quest != QuestKind.None);
 
     private ModMenu LifeLines() => new ModMenu("Hero's Trial", "Life and healing")
         .Text(Chosen)
@@ -210,7 +235,7 @@ internal sealed class ChoicePage
     private void Take(string mode)
     {
         if (Challenges.Modes.FirstOrDefault(m => m.Name == mode).Set is { } set)
-            _now = set.Copy();
+            (_now, _day) = (set.Copy(), null);
     }
 
     private ModMenu Hearts()
@@ -246,6 +271,9 @@ internal static class TrialPage
             if (trial.Playing is { Quest: not null } questing)
                 menu.Screen(QuestDrawing.Title(questing.Quest), () => Game.Ui.Screens.Open(new QuestScreen(questing)), "Your goals: the ones that are done, and the ones still to do. You also find them in the item menu, with L and R.");
             menu.Header($"{rules.Mode}, level {rules.Level}");
+            if (!trial.Joined && trial.Run.Code is { } code)
+                menu.Entry("Code", () => code, "A friend who enters it as a new game begins gets the same challenges and, if there is a quest, the same goals.")
+                    .Button("Copy the code", () => Game.Ui.ClipboardText = code, "The code goes to the clipboard, ready to be pasted in a message.");
             foreach (var (name, points) in rules.On())
                 menu.Entry(name, () => $"+{points}", "This rule is sealed: it holds until the end of the game. The number beside it is what it adds to the level of your trial. The higher the level, the more your score is worth.");
         }

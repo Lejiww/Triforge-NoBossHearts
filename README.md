@@ -8,7 +8,7 @@ music, no map, no sprite.**
 Challenges for the original game. You choose them as a new game begins, they are **sealed**, and they hold until the end. At the end, won or lost, the
 mod shows the figures of your whole adventure.
 
-- **24 trials ready made**: Hardcore, One hit, Blunt sword, Against the clock, The cursed road, Endless night...
+- **23 trials ready made**: Hardcore, One hit, Blunt sword, Against the clock, The cursed road, Endless night...
 - **Your own mix**: 26 challenges about life, healing, fights, supplies and time. They all add up, and each raises the trial's level.
 - **At random**: say how hard, and let the mod choose.
 - **Quests**: a few goals drawn at random, among 91. Find the boots, open ten chests, climb Death Mountain... as fast as you can.
@@ -42,7 +42,7 @@ Everything is explained in the **[wiki](https://github.com/Lejiww/Triforge-Heros
 | Page | What you find there |
 |---|---|
 | [Your first trial](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Your-First-Trial) | The page of the choice, line by line |
-| [The trials ready made](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Ready-Made-Trials) | The 24 of them |
+| [The trials ready made](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Ready-Made-Trials) | The 23 of them |
 | [Life and healing](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Life-and-Healing), [Fights](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Fights), [Supplies](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Supplies), [Time and curses](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Time-and-Curses) | Every challenge, and what it does exactly |
 | [Quests](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Quests), [Bingo](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Bingo), [All the goals](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Goals) | How they are drawn and won, and the 91 goals |
 | [Level and score](https://github.com/Lejiww/Triforge-HerosTrial/wiki/Level-and-Score), [The figures](https://github.com/Lejiww/Triforge-HerosTrial/wiki/The-Figures) | What a trial is worth, and its last page |
